@@ -193,7 +193,7 @@ Test 9: Wet weight exceeds total weight
 |2|59,800|59,800|PASS|
 |3|86,000|86,000|PASS|
 |4|7,000|7,000|PASS|
-|5|2,2550,000|2,250,000|PASS|
+|5|2,250,000|2,250,000|PASS|
 |6|300|300|PASS|
 |7|580,000|580,000|PASS|
 |8|Rejected|Invalid input|PASS|
