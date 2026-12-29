@@ -17,37 +17,37 @@ START
     IF grade is not a whole number THEN
         OUTPUT "Invalid input: Leaf quality grade must be 1, 2 or 3."
         STOP
-    ENDIF
+    END IF
 
     OUTPUT "Enter total weight of tea leaves (kg): "
     INPUT totalWeight
     IF totalWeight is not a whole number THEN
         OUTPUT "Invalid input: Total leaf weight must be a whole number."
         STOP
-    ENDIF
+    END IF
 
     OUTPUT "Enter weight of the wet leaves (kg): "
     INPUT wetWeight
     IF wetWeight is not a whole number THEN
         OUTPUT "Invalid input: Wet leaf weight must be a whole number."
         STOP
-    ENDIF
+    END IF
 
     // Range checks
     IF grade < 1 OR grade > 3 THEN
         OUTPUT "Invalid input: Leaf quality grade must be 1, 2 or 3."
         STOP
-    ENDIF
+    END IF
 
     IF totalWeight < 1 OR totalWeight > 5000 THEN
         OUTPUT "Invalid input: Total leaf weight must be between 1 and 5000 kg."
         STOP
-    ENDIF
+    END IF
 
     IF wetWeight < 0 OR wetWeight > 5000 OR wetWeight > totalWeight THEN
         OUTPUT "Invalid input: Wet leaf weight must be between 0 and 5000kg and can't exceed total weight."
         STOP
-    ENDIF
+    END IF
 
     // Price for the grade
     IF grade = 1 THEN
@@ -56,7 +56,7 @@ START
         pricePerKg = GRADE2_PRICE
     ELSE
         pricePerKg = GRADE3_PRICE
-    ENDIF
+    END IF
 
     leafValue = totalWeight * pricePerKg
 
@@ -64,7 +64,7 @@ START
     excessWetWeight = 0
     IF wetWeight > WET_ALLOWANCE THEN
         excessWetWeight = wetWeight - WET_ALLOWANCE
-    ENDIF
+    END IF
 
     deduction     = excessWetWeight * WET_DEDUCTION
     amountPayable = leafValue - deduction
@@ -80,5 +80,6 @@ START
     OUTPUT "Wet Leaf Deduction: UGX ", deduction
     OUTPUT "FINAL AMOUNT PAYABLE: UGX ", amountPayable
 
-STOP
+END
+
 
