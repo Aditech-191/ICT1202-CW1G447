@@ -1,0 +1,85 @@
+START
+
+    // Fixed prices and rules
+    SET GRADE1_PRICE  = 600     // UGX per kg
+    SET GRADE2_PRICE  = 450     // UGX per kg
+    SET GRADE3_PRICE  = 300     // UGX per kg
+    SET WET_ALLOWANCE = 10      // kg of wet leaf with no deduction
+    SET WET_DEDUCTION = 200     // UGX per kg above the allowance
+
+    OUTPUT "TEA LEAF BUYING C PROGRAM"
+    OUTPUT "Client: Tea Leaf Buying Company"
+    OUTPUT "Group: Group 35"
+
+    // Input (stop at once if an entry is not a whole number)
+    OUTPUT "Enter leaf quality grade (1, 2 or 3): "
+    INPUT grade
+    IF grade is not a whole number THEN
+        OUTPUT "Invalid input: Leaf quality grade must be 1, 2 or 3."
+        STOP
+    END IF
+
+    OUTPUT "Enter total weight of tea leaves (kg): "
+    INPUT totalWeight
+    IF totalWeight is not a whole number THEN
+        OUTPUT "Invalid input: Total leaf weight must be a whole number."
+        STOP
+    END IF
+
+    OUTPUT "Enter weight of the wet leaves (kg): "
+    INPUT wetWeight
+    IF wetWeight is not a whole number THEN
+        OUTPUT "Invalid input: Wet leaf weight must be a whole number."
+        STOP
+    END IF
+
+    // Range checks
+    IF grade < 1 OR grade > 3 THEN
+        OUTPUT "Invalid input: Leaf quality grade must be 1, 2 or 3."
+        STOP
+    END IF
+
+    IF totalWeight < 1 OR totalWeight > 5000 THEN
+        OUTPUT "Invalid input: Total leaf weight must be between 1 and 5000 kg."
+        STOP
+    END IF
+
+    IF wetWeight < 0 OR wetWeight > 5000 OR wetWeight > totalWeight THEN
+        OUTPUT "Invalid input: Wet leaf weight must be between 0 and 5000kg and can't exceed total weight."
+        STOP
+    END IF
+
+    // Price for the grade
+    IF grade = 1 THEN
+        pricePerKg = GRADE1_PRICE
+    ELSE IF grade = 2 THEN
+        pricePerKg = GRADE2_PRICE
+    ELSE
+        pricePerKg = GRADE3_PRICE
+    END IF
+
+    leafValue = totalWeight * pricePerKg
+
+    // Wet leaf deduction
+    excessWetWeight = 0
+    IF wetWeight > WET_ALLOWANCE THEN
+        excessWetWeight = wetWeight - WET_ALLOWANCE
+    END IF
+
+    deduction     = excessWetWeight * WET_DEDUCTION
+    amountPayable = leafValue - deduction
+
+    // Receipt
+    OUTPUT "------------ TEA LEAF BUYING RECEIPT ------------"
+    OUTPUT "Leaf Quality Grade: ", grade
+    OUTPUT "Total Leaf Weight: ", totalWeight, " kg"
+    OUTPUT "Wet Leaf Weight: ", wetWeight, " kg"
+    OUTPUT "Price Per Kg: UGX ", pricePerKg
+    OUTPUT "Total Leaf Value: UGX ", leafValue
+    OUTPUT "Excess Wet Leaf Weight: ", excessWetWeight, " kg"
+    OUTPUT "Wet Leaf Deduction: UGX ", deduction
+    OUTPUT "FINAL AMOUNT PAYABLE: UGX ", amountPayable
+
+END
+
+
