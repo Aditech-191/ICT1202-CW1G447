@@ -9,8 +9,8 @@
 
 ## My Contribution
 
-I participated in testing and quality assurance of the Tea Leaf
-Buying System developed in C. My work was to independently verify
+I tested and audited program code for quality assurance of the Tea Leaf
+Buying System developed in C. My work was to verify
 that the program follows the stated business rules, produces the
 expected payment for valid inputs, and rejects invalid inputs.
 
