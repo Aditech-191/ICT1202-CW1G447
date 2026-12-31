@@ -4,7 +4,7 @@
 **Registration Number:** VU-BCD-2607-2150-DAY  
 **Group:** 35  
 **Coursework:** ICT1202-CW1G447  
-**Project:** Tea Leaf Buying C Program - Case 30 Version F  
+**Project:** Tea Leaf Buying C Program
 **Role:** Testing Support and Quality Assurance
 
 ## My Contribution
