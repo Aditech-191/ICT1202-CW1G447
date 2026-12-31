@@ -20,27 +20,27 @@ int main()
     // Program banner
     printf("TEA LEAF BUYING C PROGRAM\n");
     printf("Client: Tea Leaf Buying Company\n");
-    printf("Group: Group 35\n");
+    printf("Group: Group 35\n\n");
 
     // 3. Collect user input
     printf("Enter leaf quality grade (1, 2 or 3): ");
     if (scanf("%d", &grade) != 1)
     {
-        printf("Invalid input: ERROR: Use value between 1-3.\n");
+        printf("Invalid input: Leaf quality grade must be 1, 2 or 3.\n");
         return 1;
     }
 
     printf("Enter total weight of tea leaves (kg): ");
     if (scanf("%d", &totalWeight) != 1)
     {
-        printf("Invalid input: ERROR: Use numbers for total tea leaf weight.\n");
+        printf("Invalid input: Total leaf weight must be a whole number.\n");
         return 1;
     }
 
     printf("Enter weight of the wet leaves (kg): ");
     if (scanf("%d", &wetWeight) != 1)
     {
-        printf("Invalid input: ERROR: Use numbers for wet leaf weight.\n");
+        printf("Invalid input: Wet leaf weight must be a whole number.\n");
         return 1;
     }
 
@@ -101,16 +101,16 @@ int main()
     // 12. Display Payment receipt
     printf("\n------------ TEA LEAF BUYING RECEIPT ------------\n");
 
-    printf("Leaf Quality Grade: %d\n", grade);
-    printf("Total Leaf Weight: %d kg\n", totalWeight);
-    printf("Wet Leaf Weight: %d kg\n", wetWeight);
-    printf("Price Per Kg: \t\tUGX %d\n", pricePerKg);
+    printf("Leaf Quality Grade:\t%d\n", grade);
+    printf("Total Leaf Weight:\t%d kg\n", totalWeight);
+    printf("Wet Leaf Weight:\t%d kg\n", wetWeight);
+    printf("Price Per Kg:\t\tUGX %d\n", pricePerKg);
     printf("Total Leaf Value:\tUGX %d\n", leafValue);
     printf("Excess Wet Leaf Weight:\t%d kg\n", excessWetWeight);
     printf("Wet Leaf Deduction:\tUGX %d\n", deduction);
 
     printf("------------------------------------------------------\n");
-    printf("FINAL AMOUNT PAYABLE: UGX %d\n", amountPayable);
+    printf("FINAL AMOUNT PAYABLE: \tUGX %d\n", amountPayable);
     printf("======================================================\n");
 
     return 0;
